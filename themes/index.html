@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Making Themes | Vanum Launcher</title>
+    <meta
+      name="description"
+      content="Make your own theme for Vanum with a text editor: colors, backgrounds, fonts, sounds and music."
+    />
+    <link rel="canonical" href="https://vanum.app/themes/" />
+    <link rel="icon" href="../assets/images/mark.svg" />
+    <link rel="stylesheet" href="../assets/css/site.css?v=themes" />
+  </head>
+  <body>
+    <main class="policy guide">
+      <a href="../"
+        ><img src="../assets/images/mark.svg" width="36" height="36" alt="" />
+        <span><span aria-hidden="true">←</span> Back to Vanum</span></a
+      >
+      <h1>Making Themes</h1>
+      <p>
+        A theme changes Vanum's colors, backgrounds, font, sounds and music. You
+        don't need to know how to code. All it takes is a text editor, like
+        Notepad, and any pictures or sounds you want to use.
+      </p>
+
+      <h2>Start with an example</h2>
+      <ol>
+        <li>
+          Download
+          <a href="lagoon.vanumtheme" download>Lagoon, a small example theme</a>.
+        </li>
+        <li>
+          In Vanum, open <strong>Settings</strong>, then
+          <strong>Themes</strong>, then <strong>Add a theme</strong>. Lagoon is
+          in the list, because Vanum looks in your Downloads folder.
+        </li>
+        <li>Add it, and you'll see what a theme can change.</li>
+      </ol>
+
+      <h2>Make your own</h2>
+      <p>
+        A theme is a folder with a file called <code>theme.json</code> in it,
+        along with your pictures and sounds. This is all of Lagoon:
+      </p>
+      <pre tabindex="0" aria-label="Lagoon's theme.json"><code>{
+  "id": "lagoon",
+  "name": "Lagoon",
+  "version": "1.0",
+  "author": "Your name",
+  "description": "Deep teal with a warm highlight.",
+  "api": 1,
+  "colors": [
+    { "name": "Lagoon", "highlight": "#ffd9a0", "glow": "#138a8a", "floor": "#061012" },
+    { "name": "Ember", "highlight": "#ffb38a", "glow": "#b5432a", "floor": "#120807" }
+  ],
+  "backgrounds": ["aurora", "dunes", "art", "plain"]
+}</code></pre>
+      <ol>
+        <li>Make a new folder and save that as <code>theme.json</code> in it.</li>
+        <li>
+          Change the <code>id</code>, the names and the colors to your own.
+        </li>
+        <li>
+          Right-click the folder and compress it to a ZIP file.
+        </li>
+        <li>
+          Change the end of the file's name from <code>.zip</code> to
+          <code>.vanumtheme</code>. If you can't see <code>.zip</code>, turn on
+          <strong>View &gt; Show &gt; File name extensions</strong> in File
+          Explorer. Windows warns that the file might become unusable. It won't,
+          so choose <strong>Yes</strong>.
+        </li>
+        <li>Put it in your Downloads folder and add it in Vanum.</li>
+      </ol>
+      <p>
+        While you're still trying things out, you can skip the renaming. Under
+        <strong>Add a theme</strong>, pick <strong>Choose a file</strong> and
+        open the ZIP file itself. Only <code>.vanumtheme</code> files show up in
+        the list by themselves, so rename it before you share it.
+      </p>
+      <p>
+        If something in <code>theme.json</code> is wrong, Vanum tells you what it
+        is and stays on the theme you had.
+      </p>
+
+      <h2>What goes in theme.json</h2>
+      <p>
+        Only <code>id</code> and <code>name</code> are needed. Anything you leave
+        out stays as it is in Vanum's own theme.
+      </p>
+      <div class="table" tabindex="0" role="region" aria-label="What goes in theme.json">
+        <table>
+          <tbody>
+            <tr>
+              <th scope="row"><code>id</code></th>
+              <td>Needed. 2 to 40 small letters, numbers or dashes. Adding a theme replaces any other with the same id, so pick one nobody else would.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>name</code></th>
+              <td>Needed. What people see, up to 60 letters.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>version</code>, <code>author</code>, <code>description</code></th>
+              <td>Shown before someone adds your theme.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>api</code></th>
+              <td>Always <code>1</code> for now. It tells Vanum which kind of theme file this is.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>colors</code></th>
+              <td>One or more sets of colors. People pick between them in settings.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>backgrounds</code></th>
+              <td>Your own pictures, or ones Vanum has. The first is used at the start.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>font</code></th>
+              <td>The name of a font on the PC, or a font file in your theme: <code>woff2</code>, <code>woff</code>, <code>ttf</code> or <code>otf</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>sounds</code></th>
+              <td>Your own menu sounds.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>music</code></th>
+              <td>A file that loops behind the home screen.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Colors</h2>
+      <p>
+        Each color is written like <code>#1e90ff</code>. Give every set a
+        <code>name</code>, then:
+      </p>
+      <div class="table" tabindex="0" role="region" aria-label="The colors in a set">
+        <table>
+          <tbody>
+            <tr>
+              <th scope="row"><code>highlight</code></th>
+              <td>Needed. Marks what is selected. Make it bright, since it has to show on top of any game art.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>glow</code></th>
+              <td>Tints the dark surfaces and lights the moving backgrounds.</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>floor</code></th>
+              <td>The darkest color. Everything dark starts from it.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Backgrounds</h2>
+      <p>
+        Use any of Vanum's own by name: <code>art</code>, which shows the game
+        you're on, or <code>aurora</code>, <code>dunes</code>,
+        <code>contours</code>, <code>dots</code>, <code>lights</code> and
+        <code>plain</code>. To use your own picture, put it in the folder and
+        give it a name:
+      </p>
+      <pre tabindex="0" aria-label="Backgrounds example"><code>"backgrounds": [
+  { "name": "Lagoon at night", "file": "lagoon.jpg" },
+  "aurora"
+]</code></pre>
+      <p>
+        Pictures look best at 1920 × 1080 or bigger. Text sits along the top and
+        the lower left, so keep the busy part in the upper right.
+      </p>
+
+      <h2>Sounds and music</h2>
+      <p>
+        Sounds can be <code>wav</code>, <code>mp3</code> or <code>ogg</code>
+        files. Replace as many as you like, and the rest stay Vanum's:
+      </p>
+      <pre tabindex="0" aria-label="Sounds and music example"><code>"sounds": { "move": "sounds/move.wav", "select": "sounds/select.wav" },
+"music": "waves.mp3"</code></pre>
+      <p>
+        The sounds are <code>startup</code>, <code>move</code>,
+        <code>tab</code>, <code>select</code>, <code>back</code>,
+        <code>launch</code>, <code>error</code>, <code>guideOpen</code>,
+        <code>guideClose</code>, <code>notify</code> and <code>message</code>.
+      </p>
+
+      <h2>Sharing your theme</h2>
+      <ul>
+        <li>
+          Give people the <code>.vanumtheme</code> file. To update it, raise the
+          <code>version</code>, keep the same <code>id</code>, and share the new
+          file.
+        </li>
+        <li>
+          Only use pictures, sounds, music and fonts you made or are allowed to
+          share. Art, logos and sounds from a console or a game belong to the
+          company that made them. The
+          <a href="../terms/">Terms of Service</a> have the full rules.
+        </li>
+        <li>
+          A theme can be up to 200 MB, and can't load anything from the internet.
+        </li>
+      </ul>
+
+      <h2>Themes with their own screens</h2>
+      <p>
+        Vanum can also use themes that replace its whole interface with their
+        own. These are written in code, and the tools for making them aren't
+        public yet. If you'd like to make one, tell us in the
+        <a
+          href="https://discord.gg/xps7fv8U8J"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Vanum Discord server</a
+        >.
+      </p>
+      <p>
+        <strong>Before you add one:</strong> a theme with code runs as part of
+        Vanum, so Vanum warns you first. Only add one if you trust who made it.
+        Themes like the ones on this page have no code in them.
+      </p>
+
+      <h2>If a theme goes wrong</h2>
+      <p>
+        Vanum goes back to its own theme if another one keeps failing. You can
+        also take a theme off under <strong>Themes</strong> &gt;
+        <strong>Remove a theme</strong>. If Vanum won't open, delete the theme's
+        folder in <code>%APPDATA%\com.rewind.launcher\themes</code>.
+      </p>
+    </main>
+  </body>
+</html>

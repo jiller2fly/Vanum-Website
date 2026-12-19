@@ -1,0 +1,16 @@
+# Publish only the static website.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/privacy.html
+!/terms.html
+!/privacy/
+!/terms/
+!/themes/
+!/assets/
+!/preview/
+.env*
+*.map
+Thumbs.db
+.DS_Store

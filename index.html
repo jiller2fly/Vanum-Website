@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vanum Launcher</title>
+    <meta name="description" content="Give your Windows PC a console feel. Bring your games, streaming apps, and Discord friends together in one controller-friendly launcher." />
+    <link rel="canonical" href="https://vanum.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vanum.app/" />
+    <meta property="og:title" content="Vanum Launcher" />
+    <meta property="og:description" content="Give your Windows PC a console feel. Bring your games, streaming apps, and Discord friends together in one controller-friendly launcher." />
+    <meta property="og:image" content="https://vanum.app/assets/images/vanum-share.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Vanum’s white winking mascot on a red app icon" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#fe3447" />
+    <link rel="icon" href="assets/images/mark.svg" />
+    <link rel="stylesheet" href="assets/css/site.css?v=platform-plans" />
+  </head>
+  <body>
+    <a class="skip" href="#home">Skip to main content</a>
+    <nav aria-label="Main">
+      <a href="#home" aria-label="Home" class="mark"
+        ><img src="assets/images/mark.svg" width="35" height="35" alt=""
+      /></a>
+      <div>
+        <a href="#home" aria-current="location">Overview</a
+        ><a href="#preview">Preview</a><a href="#about">About</a>
+      </div>
+      <span class="nav-actions">
+        <a
+          class="patreon"
+          href="https://www.patreon.com/VanumApp"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Support Vanum on Patreon"
+          title="Support Vanum on Patreon"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22.957 7.21c-.004-3.064-2.391-5.576-5.191-6.482-3.478-1.125-8.064-.962-11.384.604C2.357 3.231 1.093 7.391 1.046 11.54c-.039 3.411.302 12.396 5.369 12.46 3.765.047 4.326-4.804 6.068-7.141 1.24-1.662 2.836-2.132 4.801-2.618 3.376-.836 5.678-3.501 5.673-7.031Z" />
+          </svg>
+        </a>
+        <a
+          class="discord"
+          href="https://discord.gg/xps7fv8U8J"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Join Vanum on Discord"
+          title="Join Vanum on Discord"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M20.3 4.5A19 19 0 0 0 15.6 3l-.6 1.3a17 17 0 0 0-6 0L8.4 3a19 19 0 0 0-4.7 1.5A20 20 0 0 0 .6 17.8a19 19 0 0 0 5.8 3L7.6 19l-1.9-1 .5-.4a14 14 0 0 0 11.6 0l.5.4-1.9 1 1.2 1.8a19 19 0 0 0 5.8-3 20 20 0 0 0-3.1-13.3ZM10 12.5a2 2.3 0 1 1-4 0 2 2.3 0 1 1 4 0Zm8 0a2 2.3 0 1 1-4 0 2 2.3 0 1 1 4 0Z"
+            />
+          </svg>
+          <span>Discord</span></a
+        >
+        <button
+          id="replay"
+          title="Replay entrance"
+          aria-label="Replay entrance"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24">
+            <path d="M4 10a8.2 8.2 0 1 1 .8 6M4 4v6h6" />
+          </svg>
+        </button>
+      </span>
+    </nav>
+    <main>
+      <section id="home" tabindex="-1" aria-label="Overview">
+        <div class="scene"><canvas id="dunes" aria-hidden="true"></canvas></div>
+        <div class="hero-grid">
+          <div class="copy">
+            <h1>
+              <picture id="mascot">
+                <source media="(prefers-reduced-motion: reduce)" srcset="assets/images/mark.svg" />
+                <img src="assets/images/vanum-spring.webp" width="768" height="768" alt="" />
+              </picture>
+              <img
+                class="hero-logo"
+                src="assets/images/logo.svg"
+                alt="Vanum Launcher"
+              />
+            </h1>
+            <p>
+              Vanum is a controller-first PC launcher that brings your games,
+              streaming services, and Discord friends together in a
+              customizable, console-inspired experience.
+            </p>
+            <button class="install" disabled>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+              </svg>
+              Install Vanum <span>Coming soon</span>
+            </button>
+            <button id="motion">Pause motion</button>
+          </div>
+          <div class="trailer">
+            <video autoplay muted loop controls playsinline preload="metadata"
+              aria-label="Vanum Launcher trailer" poster="assets/images/trailer-poster.jpg"
+              src="assets/video/vanum-trailer.mp4">
+              <a href="assets/video/vanum-trailer.mp4">Open the Vanum Launcher trailer</a>
+            </video>
+            <div class="player-bar" role="group" aria-label="Trailer controls" hidden>
+              <button class="play" aria-label="Play">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path class="start" d="M6 4 20 12 6 20Z" />
+                  <path class="stop" d="M6 4h4v16H6zM14 4h4v16h-4z" />
+                </svg>
+              </button>
+              <button class="mute" aria-label="Unmute">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path class="speaker" d="M3 9h4l5-4v14l-5-4H3Z" />
+                  <path class="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12" />
+                  <path class="cross" d="m16 10 5 5m0-5-5 5" />
+                </svg>
+              </button>
+              <input class="volume" type="range" aria-label="Trailer volume" min="0" max="100" value="0" />
+              <span class="elapsed" aria-hidden="true">0:00</span>
+              <input class="seek" type="range" aria-label="Seek trailer" min="0" step="1" value="0" disabled />
+              <span class="remaining" aria-hidden="true">–:––</span>
+              <button class="expand" aria-label="Enter fullscreen">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path class="enter" d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6" />
+                  <path class="exit" d="M20 10h-6V4m0 6 6-6M10 20v-6H4m6 0-6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <a href="#preview" class="cue" aria-label="Scroll to preview"
+          ><svg width="26" height="26" viewBox="0 0 24 24">
+            <path d="m5 8 7 7 7-7" /></svg
+        ></a>
+      </section>
+      <section id="preview" aria-label="Preview">
+        <h2>Launcher preview</h2>
+        <p id="instructions">
+          Click a game or focus the preview and use the arrow keys. Click the
+          logo to open the guide. Press Escape to leave. Games won't launch
+          here.
+        </p>
+        <a class="skip" href="#about">Skip launcher preview</a>
+        <div class="preview-viewport">
+          <iframe
+            src="preview/index.html"
+            title="A live preview of Vanum's home screen"
+            loading="lazy"
+            aria-describedby="instructions"
+            tabindex="0"
+          ></iframe>
+        </div>
+        <div class="preview-bar">
+          <span id="selection" role="status"></span>
+          <div id="colours" role="group" aria-label="Color"></div>
+          <button id="sound" aria-label="Sound" aria-pressed="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9v6h4l5 4V5L8 9Z" />
+              <path
+                class="waves"
+                d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"
+              />
+              <path class="cross" d="m17 9 5 6m0-6-5 6" /></svg
+            ><span>Sound off</span>
+          </button>
+        </div>
+      </section>
+      <section id="about" tabindex="-1" aria-labelledby="about-title">
+        <h2 id="about-title">About Vanum</h2>
+        <p>
+          Vanum makes your Windows PC feel like a console. Pick up a controller
+          and everything is on one screen: your games, your shows, your music
+          and your friends. You won't need to reach for a mouse.
+        </p>
+        <div class="features">
+          <article>
+            <h3>All your games in one place.</h3>
+            <p>
+              Vanum finds the games you have on Steam, Epic, GOG, the Xbox app
+              and your emulators, and shows them all together. You can launch,
+              install and remove them from the couch or anywhere else.
+            </p>
+          </article>
+          <article>
+            <h3>Made for handhelds too.</h3>
+            <p>
+              On a Windows handheld like the ROG Ally, Legion Go or MSI Claw, or
+              a Steam Deck running Windows, Vanum replaces the desktop with a
+              screen built for buttons and thumbsticks. Turn it on, pick a game
+              and play.
+            </p>
+          </article>
+          <article>
+            <h3>A guide in every game.</h3>
+            <p>
+              Press the guide button during a game to see your friends, control
+              your music, check your controller's battery or jump back home, all
+              without leaving the game.
+            </p>
+          </article>
+          <article>
+            <h3>Watch and listen.</h3>
+            <p>
+              Open your streaming services inside Vanum, and keep Spotify
+              playing while you game.
+            </p>
+          </article>
+          <article>
+            <h3>Make it yours.</h3>
+            <p>
+              Choose a color, a name and a profile picture, and the whole look
+              follows along. You can also install themes made by other people,
+              or make your own and share it as a single file.
+            </p>
+          </article>
+          <article>
+            <h3>Everything stays on your PC.</h3>
+            <p>
+              Vanum has no servers and needs no account. Your settings, your
+              library and your themes are stored on your computer and never sent
+              to us. Vanum only connects to the services you choose to sign in
+              to, like Discord or Spotify.
+            </p>
+          </article>
+          <article class="platform-plans">
+            <h3>Beyond Windows.</h3>
+            <p>
+              Vanum will launch on Windows first. Support for Linux and macOS
+              is planned next. Longer term, the goal is to bring the same
+              controller-first experience to the AYN Thor and other Android
+              handhelds.
+            </p>
+          </article>
+        </div>
+        <p>
+          Vanum is made by a small team to keep PC gaming simple,
+          whether you're on the couch or on the go.
+          <a
+            href="https://www.patreon.com/VanumApp"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Support development on Patreon ↗</a
+          >
+        </p>
+      </section>
+    </main>
+    <footer>
+      <div class="footer-links">
+        <a href="#home" class="footer-brand"
+          ><img
+            src="assets/images/mark.svg"
+            alt=""
+            width="32"
+            height="32" /><img
+            src="assets/images/logo.svg"
+            alt="Vanum Launcher"
+            width="106"
+        /></a>
+        <a href="#preview">Preview</a>
+        <a href="#about">About</a>
+        <a
+          href="https://discord.gg/xps7fv8U8J"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Discord ↗</a
+        >
+        <a
+          href="https://www.patreon.com/VanumApp"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Patreon ↗</a
+        >
+        <a href="#home">Back to top ↑</a>
+      </div>
+      <div class="policy-links">
+        <a href="themes/">Making Themes</a
+        ><a href="privacy/">Privacy Policy</a
+        ><a href="terms/">Terms of Service</a>
+      </div>
+      <section class="footer-contact" aria-labelledby="contact">
+        <h2 id="contact">Contact us</h2>
+        <p>Support <a href="mailto:support@vanum.app">support@vanum.app</a></p>
+        <p>General inquiries <a href="mailto:contact@vanum.app">contact@vanum.app</a></p>
+      </section>
+      <div class="footer-legal">
+        <small>© 2026 Vanum Launcher</small>
+        <p>
+          Vanum is not endorsed by, sponsored by or affiliated with any of the
+          companies shown or named here. Game art, names and logos belong to
+          their respective owners.
+        </p>
+      </div>
+    </footer>
+    <script src="assets/js/dunes.js"></script>
+    <script src="assets/js/site.js"></script>
+    <script src="assets/js/trailer.js"></script>
+  </body>
+</html>
