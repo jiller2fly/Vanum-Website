@@ -40,9 +40,10 @@
 
       <h2>2. What Vanum keeps on your PC</h2>
       <p>
-        Vanum stores these in its own folder,
-        <code>%APPDATA%\com.rewind.launcher</code>, on your PC. None of it is
-        sent to us.
+        Vanum stores these on your PC, in two folders of its own:
+        <code>%APPDATA%\com.rewind.launcher</code> and
+        <code>%LOCALAPPDATA%\com.rewind.launcher</code>. The second holds your
+        sign-ins to websites. None of it is sent to us.
       </p>
       <ul>
         <li>
@@ -72,11 +73,17 @@
           encrypted by Windows so that only your Windows account can read it.
         </li>
         <li>
-          <strong>Your answer to Discord's age question</strong>, saved only as
-          "old enough" or "not old enough". Vanum never asks for or keeps your
-          date of birth.
+          <strong>The result of Discord's age check</strong>: only whether
+          Discord can be used, and if not, the year Vanum may ask again. Vanum
+          asks for your birth year, and sometimes month, to work this out, then
+          forgets them. It never asks for your full date of birth (see section
+          8).
         </li>
         <li><strong>Themes</strong> you install.</li>
+        <li>
+          <strong>A technical log</strong> of warnings and errors from Discord's
+          software, to help find problems.
+        </li>
       </ul>
 
       <h2>3. What Vanum doesn't do</h2>
@@ -200,6 +207,10 @@
           to Steam, the Epic Games Launcher, GOG Galaxy or the Xbox app, which
           connect to their own stores.
         </li>
+        <li>
+          <strong>Optional controller drivers.</strong> If you choose them while
+          installing Vanum, they're downloaded from their maker's page on GitHub.
+        </li>
       </ul>
       <p>
         Controllers, sound output, power options and the rest of what Vanum
@@ -226,10 +237,34 @@
       <h2>8. Children</h2>
       <p>
         Vanum doesn't collect personal information from anyone, including
-        children. Before turning on Discord features, Vanum asks whether you're
-        old enough for Discord: 13 and older, or older where the law where you
-        live requires it. If you're not, Discord features stay off, and
-        everything else in Vanum still works.
+        children. Everything in Vanum except Discord works at any age.
+      </p>
+      <p>
+        <strong>Why Vanum asks your age.</strong> Discord's friends, messages
+        and calls are only for people 13 and older, and Discord requires apps
+        that use them to keep younger players out. So before you can connect
+        Discord, Vanum asks what year you were born. If you'd turn 13 this year,
+        it also asks the month.
+      </p>
+      <ul>
+        <li>
+          The question doesn't say what age is needed, so there's no "right"
+          answer to pick.
+        </li>
+        <li>
+          Vanum works out whether you're old enough on your PC, keeps only that
+          result, and forgets your birth year and month. Nothing is sent to us
+          or to Discord.
+        </li>
+        <li>
+          If you're too young, Discord stays off and Vanum won't let you answer
+          again. It asks again from the year you'll be old enough, and keeps
+          only that year.
+        </li>
+      </ul>
+      <p>
+        Some countries set an older minimum age for Discord. You need to meet
+        the age Discord requires where you live.
       </p>
 
       <h2>9. Your choices and removing your information</h2>
@@ -243,9 +278,10 @@
         </li>
         <li>Sign out on a website inside Vanum, as you would in a browser.</li>
         <li>
-          Uninstall Vanum and delete the
-          <code>%APPDATA%\com.rewind.launcher</code> folder to remove everything
-          Vanum stored.
+          To remove everything Vanum stored, tick the box to delete its data
+          when you uninstall it. Or delete both folders yourself:
+          <code>%APPDATA%\com.rewind.launcher</code> and
+          <code>%LOCALAPPDATA%\com.rewind.launcher</code>.
         </li>
       </ul>
       <p>
