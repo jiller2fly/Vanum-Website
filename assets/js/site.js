@@ -1,5 +1,11 @@
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
+const betaDialog = $("#beta-dialog");
+$(".install").onclick = () => betaDialog.showModal();
+betaDialog.onclick = (event) => {
+  if (event.target === betaDialog) betaDialog.close();
+};
+
 function update() {
   document.body.classList.toggle("compact", scrollY > 5);
   const links = all("nav div a");

@@ -18,7 +18,7 @@
     <meta name="twitter:card" content="summary" />
     <meta name="theme-color" content="#fe3447" />
     <link rel="icon" href="assets/images/mark.svg" />
-    <link rel="stylesheet" href="assets/css/site.css?v=platform-plans" />
+    <link rel="stylesheet" href="assets/css/site.css?v=beta-dialog" />
   </head>
   <body>
     <a class="skip" href="#home">Skip to main content</a>
@@ -97,7 +97,7 @@
               streaming services, and Discord friends together in a
               customizable, console-inspired experience.
             </p>
-            <button class="install" disabled>
+            <button class="install" aria-haspopup="dialog" aria-controls="beta-dialog">
               <svg
                 width="20"
                 height="20"
@@ -306,8 +306,38 @@
         </p>
       </div>
     </footer>
+    <dialog id="beta-dialog" aria-labelledby="beta-title" aria-describedby="beta-summary">
+      <form method="dialog">
+        <header>
+          <img src="assets/images/mark.svg" width="36" height="36" alt="" />
+          <h2 id="beta-title">Early beta</h2>
+          <button aria-label="Close" autofocus>
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </header>
+        <p id="beta-summary">
+          We’re still testing Vanum, so you may run into bugs. We’re also
+          waiting for Discord to approve Vanum’s communication features.
+        </p>
+        <p>
+          Windows may show an “Unknown publisher” warning because the
+          installer isn’t digitally signed yet.
+        </p>
+        <p>
+          Vanum won’t update automatically during the early beta.
+          Check back here for new versions.
+        </p>
+        <p>Found a problem? Email <a href="mailto:support@vanum.app">support@vanum.app</a>.</p>
+        <div class="beta-actions">
+          <a href="downloads/Vanum_0.1.0_x64-setup.exe" download aria-describedby="beta-status">Proceed to install</a>
+          <small id="beta-status">Vanum 0.1.0 · Windows x64 · 7.9 MB</small>
+        </div>
+      </form>
+    </dialog>
     <script src="assets/js/dunes.js"></script>
-    <script src="assets/js/site.js"></script>
+    <script src="assets/js/site.js?v=beta-dialog"></script>
     <script src="assets/js/trailer.js"></script>
   </body>
 </html>
