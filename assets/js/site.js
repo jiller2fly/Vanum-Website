@@ -1,7 +1,34 @@
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
 const betaDialog = $("#beta-dialog");
-$(".install").onclick = () => betaDialog.showModal();
+$(".install").onclick = (event) => {
+  const from = event.currentTarget.getBoundingClientRect();
+  betaDialog.showModal();
+  if (document.documentElement.classList.contains("paused") ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const to = betaDialog.getBoundingClientRect();
+  const x = from.left + from.width / 2 - to.left - to.width / 2;
+  const y = from.top + from.height / 2 - to.top - to.height / 2;
+  // Start with a button-sized pill without stretching the dialog text.
+  const scale = Math.min(0.68, from.width / to.width);
+  const inset = Math.max(0, (to.height - from.height / scale) / 2);
+  betaDialog.animate([
+    {
+      transform: `translate(${x}px, ${y}px) scale(${scale})`,
+      clipPath: `inset(${inset}px 0 round ${from.height / (2 * scale)}px)`,
+      backgroundColor: "#ef3549",
+    },
+    {
+      transform: "translate(0, 0) scale(1)",
+      clipPath: "inset(0px 0 round 24px)",
+    },
+  ], { duration: 460, easing: "cubic-bezier(.22, 1, .36, 1)" });
+  betaDialog.querySelector("form").animate(
+    [{ opacity: 0 }, { opacity: 1 }],
+    { delay: 80, duration: 220, fill: "backwards" },
+  );
+};
 betaDialog.onclick = (event) => {
   if (event.target === betaDialog) betaDialog.close();
 };
