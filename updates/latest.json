@@ -1,0 +1,11 @@
+{
+  "version": "0.1.1",
+  "notes": "Vanum can update itself now, and only when you say so.\nFinds games from Battle.net, the EA app, Ubisoft Connect, Rockstar Games, Riot Games, Amazon Games and itch.io.\nOpens Steam and Discord in the background, so games and calls are ready.",
+  "pub_date": "2026-12-22T01:49:40.066Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTakoybHZlOXNCY2N0MjVGMjdnbE01eG1qNE1nTnl0MkVpQW82R0Z2cTFuMHdJdnRiNGxOU09nVTNtdi9yY2JLWUFqUkRFV1FmWXVLU1dRVFhUMHdXY1BkQVBUOW9EdGd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTA0MTgwCWZpbGU6VmFudW1fMC4xLjFfeDY0LXNldHVwLmV4ZQpZbXVwMzhMcEl1andpeFEweDRzWGJSSW10WEZ6R3dyaU0xQVJ4NnJqQVpRY1gyWExGTWk2RVNpWmt3UlRLaXVVcTA3dTRWcHlRWVczZHVhdzVjUEREQT09Cg==",
+      "url": "https://github.com/jiller2fly/Vanum-Website/releases/download/v0.1.1/Vanum_0.1.1_x64-setup.exe"
+    }
+  }
+}

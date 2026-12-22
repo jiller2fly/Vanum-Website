@@ -12,6 +12,7 @@
 !/assets/
 !/preview/
 !/downloads/
+!/updates/
 /downloads/*
 !/downloads/Vanum_0.1.0_x64-setup.exe
 .env*
