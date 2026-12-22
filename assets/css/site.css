@@ -129,6 +129,42 @@ nav {
     padding: 0;
   }
 }
+.patreon span {
+  display: none;
+}
+@media (min-width: 741px) {
+  .nav-actions a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 108px;
+    gap: 0;
+    padding: 0;
+    height: 36px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: width .42s var(--ease), background .25s;
+  }
+  .nav-actions a span {
+    display: block;
+    overflow: hidden;
+    max-width: 72px;
+    margin-left: 8px;
+    transition: max-width .42s var(--ease), margin .42s var(--ease), opacity .2s;
+  }
+  .nav-actions a svg {
+    flex: none;
+  }
+  .compact .nav-actions a {
+    width: 36px;
+  }
+  .compact .nav-actions a span {
+    max-width: 0;
+    margin-left: 0;
+    opacity: 0;
+  }
+}
 @media (max-width: 460px) {
   nav,
   .compact nav {
@@ -276,6 +312,42 @@ svg {
   font-size: clamp(17px, 1.6vw, 20px);
   line-height: 1.6;
   color: #ffffffdb;
+}
+.launchers {
+  margin-top: 48px;
+  text-align: center;
+}
+.launchers h3 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -0.025em;
+}
+.launchers ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 720px;
+  margin: 20px auto;
+  padding: 0;
+  list-style: none;
+}
+.launchers li {
+  padding: 9px 16px;
+  border: 1px solid #ffffff24;
+  border-radius: 999px;
+  background: #ffffff0d;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.launchers p {
+  max-width: 560px;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.65;
+  text-wrap: balance;
+  color: #ffffffb8;
 }
 .features {
   display: grid;
