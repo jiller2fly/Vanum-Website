@@ -558,7 +558,7 @@ footer {
   line-height: 1;
 }
 .copy .install,
-.beta-actions a {
+.beta-actions .get > * {
   background: linear-gradient(174deg, #ef3549, #f34356 70%);
   color: #fff;
   text-shadow: 0 1px 2px #72001880;
@@ -566,12 +566,12 @@ footer {
   box-shadow: inset 0 1px 0 #ffffff26, 0 5px 18px #fe344720;
 }
 .copy .install:hover,
-.beta-actions a:hover {
+.beta-actions .get > :hover {
   box-shadow: inset 0 1px 0 #ffffff40, 0 5px 20px #fe344742;
 }
 @media (prefers-contrast: more) {
   .copy .install,
-  .beta-actions a {
+  .beta-actions .get > * {
     background: #d3192e;
   }
 }
@@ -663,6 +663,56 @@ html:has(#beta-dialog[open]) {
   min-height: 46px;
   border-radius: 24px;
   font: 600 15px "Segoe UI", sans-serif;
+}
+.beta-actions .get {
+  display: flex;
+}
+.beta-actions .get a {
+  border-radius: 24px 0 0 24px;
+  /* Keeps the words in the middle of the whole button. */
+  padding-left: 52px;
+}
+.beta-actions .get button {
+  flex: none;
+  width: 52px;
+  height: auto;
+  border: 1px solid #ffffff30;
+  border-left: 0;
+  border-radius: 0 24px 24px 0;
+}
+#platforms {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: 170px;
+  padding: 6px;
+  border: 1px solid #ffffff30;
+  border-radius: 18px;
+  background: #1b1d24;
+  color: white;
+  box-shadow: 0 12px 36px #0009;
+}
+/* Until it has been put in its place. */
+#platforms:not([style]) {
+  opacity: 0;
+}
+#platforms button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  font: 600 15px "Segoe UI", sans-serif;
+}
+#platforms button:hover {
+  background: #ffffff1c;
+}
+#platforms [aria-pressed="true"]::after {
+  content: "✓";
 }
 .beta-actions small {
   color: #ffffffb8;

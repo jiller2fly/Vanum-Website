@@ -33,6 +33,39 @@ betaDialog.onclick = (event) => {
   if (event.target === betaDialog) betaDialog.close();
 };
 
+const PLATFORMS = {
+  windows: { name: "Windows", file: "https://github.com/jiller2fly/Vanum-Website/releases/download/v0.1.1/Vanum_0.1.1_x64-setup.exe", about: "Windows x64 · 8.5 MB" },
+  mac: { name: "Mac", file: "/downloads/Vanum_0.1.1_aarch64.dmg", about: "Mac with Apple chip · 14.8 MB" },
+};
+const platformMenu = $("#platforms");
+function choosePlatform(id) {
+  const { name, file, about } = PLATFORMS[id];
+  const link = $(".get a");
+  link.href = file;
+  link.textContent = `Install for ${name}`;
+  $("#beta-status").textContent = `Vanum 0.1.1 · ${about}`;
+  for (const part of all("#beta-dialog [data-for]")) part.hidden = part.dataset.for !== id;
+  for (const button of all("#platforms button")) button.setAttribute("aria-pressed", button.value === id);
+}
+for (const button of all("#platforms button"))
+  button.onclick = () => {
+    choosePlatform(button.value);
+    platformMenu.hidePopover();
+  };
+// Opens above the button, or below it when there is no room.
+platformMenu.addEventListener("toggle", (event) => {
+  if (event.newState !== "open") return;
+  const at = $(".get").getBoundingClientRect();
+  const above = at.top - platformMenu.offsetHeight - 8;
+  platformMenu.style.left = `${at.right - platformMenu.offsetWidth}px`;
+  platformMenu.style.top = `${above > 8 ? above : at.bottom + 8}px`;
+  platformMenu.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+});
+const closePlatforms = () => platformMenu.matches(":popover-open") && platformMenu.hidePopover();
+addEventListener("resize", closePlatforms);
+betaDialog.addEventListener("scroll", closePlatforms);
+if (/Macintosh/.test(navigator.userAgent) && !navigator.maxTouchPoints) choosePlatform("mac");
+
 function update() {
   document.body.classList.toggle("compact", scrollY > 5);
   const links = all("nav div a");

@@ -15,6 +15,7 @@
 !/updates/
 /downloads/*
 !/downloads/Vanum_0.1.0_x64-setup.exe
+!/downloads/Vanum_0.1.1_aarch64.dmg
 .env*
 *.map
 Thumbs.db
