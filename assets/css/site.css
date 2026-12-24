@@ -699,7 +699,6 @@ html:has(#beta-dialog[open]) {
 #platforms button {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   width: 100%;
   height: 42px;
   padding: 0 14px;
@@ -711,8 +710,15 @@ html:has(#beta-dialog[open]) {
 #platforms button:hover {
   background: #ffffff1c;
 }
-#platforms [aria-pressed="true"]::after {
-  content: "✓";
+#platforms [aria-pressed="true"] {
+  background: #fe34472e;
+}
+#platforms button + button {
+  margin-top: 4px;
+}
+.beta-actions .get button:hover,
+#platforms button:hover {
+  transform: none;
 }
 .beta-actions small {
   color: #ffffffb8;
